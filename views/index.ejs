@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventaris Barang</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Inventaris Barang</h1>
+        <p>Sistem Pengelolaan Data Barang</p>
+
+        <!-- Form Tambah Barang -->
+        <form action="/barang/tambah" method="POST" class="form-barang">
+
+            <h2>Tambah Barang</h2>
+
+            <input type="text" name="nama_barang"
+                   placeholder="Nama barang" required>
+
+            <input type="text" name="kategori"
+                   placeholder="Kategori" required>
+
+            <input type="number" name="stok"
+                   placeholder="Jumlah stok" min="0" required>
+
+            <input type="number" name="harga"
+                   placeholder="Harga barang" min="0"
+                   step="0.01" required>
+
+            <button type="submit">+ Tambah Barang</button>
+
+        </form>
+
+        <!-- Tabel Data Barang -->
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Barang</th>
+                    <th>Kategori</th>
+                    <th>Stok</th>
+                    <th>Harga</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% barang.forEach((item, index) => { %>
+                    <tr>
+                        <td><%= index + 1 %></td>
+                        <td><%= item.nama_barang %></td>
+                        <td><%= item.kategori %></td>
+                        <td><%= item.stok %></td>
+
+                        <td>
+                            Rp <%= Number(item.harga).toLocaleString('id-ID') %>
+                        </td>
+
+                        <td class="aksi">
+                            <a href="/barang/edit/<%= item.id %>"
+                               class="btn-edit">
+                                Edit
+                            </a>
+
+                            <form action="/barang/hapus/<%= item.id %>"
+                                  method="POST"
+                                  onsubmit="return confirm('Yakin ingin menghapus barang ini?')">
+
+                                <button type="submit" class="btn-hapus">
+                                    Hapus
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+                <% }); %>
+
+                <% if (barang.length === 0) { %>
+                    <tr>
+                        <td colspan="6">Belum ada data barang.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
